@@ -56,6 +56,11 @@ class Config {
 	const THEME = 'open-frame';
 
 	/**
+	 * Page the theme can be downloaded from. It is not in the WordPress.org directory.
+	 */
+	const THEME_URL = 'https://github.com/Mostafijemon24/Open-Frame-Theme/releases';
+
+	/**
 	 * Capability needed to use the Starter Sites screen and its REST routes.
 	 *
 	 * @return string

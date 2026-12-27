@@ -32,6 +32,18 @@ A lightweight, accessibility-minded **multipurpose WordPress theme** built on a 
 | [Developer documents](docs/dev/) | Architecture, the plugin's hooks and REST routes, the library, tests, the release checklist |
 | [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) | How to report a problem, propose a change or report a vulnerability |
 
+<!-- latest-release:start -->
+## Latest plugin release
+
+**Open Frame Starter Sites 1.0.2** · December 27, 2026 · [Download](https://github.com/Mostafijemon24/Open-Frame-Theme/releases/tag/starter-sites-v1.0.2) · [WordPress.org](https://wordpress.org/plugins/open-frame-starter-sites/)
+
+- New: when the Open Frame theme is not installed, the Starter Sites screen says where to download it and links to the screen where you upload it. Before, it only pointed to the Themes screen.
+- Fixed: the note about an outdated theme pointed to Dashboard > Updates, where the theme does not appear.
+- Clearer plugin name, description and screenshots in the plugin directory.
+- Tested with WordPress 7.2.
+- Older entries moved to changelog.txt.
+<!-- latest-release:end -->
+
 ## Contents
 
 - [Screenshots](#screenshots)

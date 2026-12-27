@@ -321,7 +321,9 @@ msgid "not active"
 msgstr ""
 
 #: src/Requirements/Checker.php:122
-msgid "Update the Open Frame theme under Dashboard > Updates."
+#. translators: %s: address of the download page.
+#, php-format
+msgid "Download the new version of the Open Frame theme from %s and upload it under Appearance > Themes > Add Theme. WordPress then offers to replace the current version."
 msgstr ""
 
 #: src/Requirements/Checker.php:123
@@ -994,4 +996,22 @@ msgstr ""
 
 #: assets/admin/app.js:874
 msgid "Show all designs"
+msgstr ""
+
+#: assets/admin/app.js
+msgid "The theme is free: download the ZIP file named open-frame with a version number, then choose \"Upload Theme\" on the Add Themes screen, upload it and activate it."
+msgstr ""
+
+#: assets/admin/app.js
+msgid "Download the theme"
+msgstr ""
+
+#: assets/admin/app.js
+msgid "Go to Add Themes"
+msgstr ""
+
+#. translators: %s: address of the download page.
+#: src/Requirements/Checker.php
+#, php-format
+msgid "Download the free Open Frame theme from %s, then upload and activate it under Appearance > Themes > Add Theme."
 msgstr ""

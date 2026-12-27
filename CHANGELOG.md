@@ -104,6 +104,14 @@ How version numbers are chosen, and what each kind of update means for a site, i
 
 ## Open Frame Starter Sites (plugin)
 
+### 1.0.2
+
+- New: when the Open Frame theme is not installed, the Starter Sites screen says where to download it and links to the screen where you upload it. Before, it only pointed to the Themes screen.
+- Fixed: the note about an outdated theme pointed to Dashboard > Updates, where the theme does not appear.
+- Clearer plugin name, description and screenshots in the plugin directory.
+- Tested with WordPress 7.2.
+- Older entries moved to changelog.txt.
+
 ### 1.0.1
 
 - New: when Elementor is not active, the Starter Sites screen says so above the designs and explains where to install it.

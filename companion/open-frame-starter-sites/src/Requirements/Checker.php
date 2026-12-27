@@ -112,15 +112,22 @@ class Checker {
 		$theme   = wp_get_theme( get_template() );
 		$active  = Config::THEME === get_template();
 		$version = $active ? (string) $theme->get( 'Version' ) : '';
+		if ( $active ) {
+			/* translators: %s: address of the download page. */
+			$help = sprintf( __( 'Download the new version of the Open Frame theme from %s and upload it under Appearance > Themes > Add Theme. WordPress then offers to replace the current version.', 'open-frame-starter-sites' ), Config::THEME_URL );
+		} elseif ( wp_get_theme( Config::THEME )->exists() ) {
+			$help = __( 'Activate the Open Frame theme (or a child theme of it) under Appearance > Themes.', 'open-frame-starter-sites' );
+		} else {
+			/* translators: %s: address of the download page. */
+			$help = sprintf( __( 'Download the free Open Frame theme from %s, then upload and activate it under Appearance > Themes > Add Theme.', 'open-frame-starter-sites' ), Config::THEME_URL );
+		}
 		$items[] = array(
 			'id'       => 'theme',
 			'label'    => __( 'Open Frame theme', 'open-frame-starter-sites' ),
 			'required' => $requires['theme'],
 			'current'  => $active ? $version : __( 'not active', 'open-frame-starter-sites' ),
 			'ok'       => $active && ( '' === $requires['theme'] || version_compare( $version, $requires['theme'], '>=' ) ),
-			'help'     => $active
-				? __( 'Update the Open Frame theme under Dashboard > Updates.', 'open-frame-starter-sites' )
-				: __( 'Activate the Open Frame theme (or a child theme of it) under Appearance > Themes.', 'open-frame-starter-sites' ),
+			'help'     => $help,
 		);
 
 		if ( $available ) {

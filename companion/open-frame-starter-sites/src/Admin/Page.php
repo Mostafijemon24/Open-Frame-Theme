@@ -119,7 +119,10 @@ class Page {
 				array(
 					'namespace'   => Config::REST_NAMESPACE,
 					'themeActive' => Config::THEME === get_template(),
+					'themeFound'  => wp_get_theme( Config::THEME )->exists(),
 					'themesUrl'   => admin_url( 'themes.php' ),
+					'themeUrl'    => Config::THEME_URL,
+					'uploadUrl'   => admin_url( 'theme-install.php' ),
 					'hasHistory'  => $this->history->has_entries(),
 					'version'     => OFSS_VERSION,
 				)

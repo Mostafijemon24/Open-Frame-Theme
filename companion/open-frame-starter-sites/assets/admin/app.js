@@ -747,7 +747,17 @@
 				{ status: 'warning', isDismissible: false, className: 'ofss-notice' },
 				__( 'These designs are made for the Open Frame theme, which is not active on this site.', 'open-frame-starter-sites' ),
 				' ',
-				h( 'a', { href: settings.themesUrl }, __( 'Go to Themes', 'open-frame-starter-sites' ) )
+				settings.themeFound
+					? h( 'a', { href: settings.themesUrl }, __( 'Go to Themes', 'open-frame-starter-sites' ) )
+					: h(
+							Fragment,
+							null,
+							__( 'The theme is free: download the ZIP file named open-frame with a version number, then choose "Upload Theme" on the Add Themes screen, upload it and activate it.', 'open-frame-starter-sites' ),
+							' ',
+							h( ExternalLink, { href: settings.themeUrl, rel: 'noopener noreferrer' }, __( 'Download the theme', 'open-frame-starter-sites' ) ),
+							' ',
+							h( 'a', { href: settings.uploadUrl }, __( 'Go to Add Themes', 'open-frame-starter-sites' ) )
+					  )
 			);
 
 		// Every design is made with Elementor. Say so once, above the designs, when it

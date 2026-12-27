@@ -446,10 +446,6 @@ class Runner {
 			return false;
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-
 		$extensions = array(
 			'image/jpeg' => 'jpg',
 			'image/png'  => 'png',
@@ -480,6 +476,13 @@ class Runner {
 		$quality = static function () {
 			return 80;
 		};
+
+		// Adding a file to the media library is done with functions of the
+		// dashboard, which are not loaded for a REST request.
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
 		add_filter( 'wp_editor_set_quality', $quality, 99 );
 		$attachment = media_handle_sideload(
 			array(

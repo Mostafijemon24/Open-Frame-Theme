@@ -48,11 +48,10 @@ class PluginInstaller {
 			return new WP_Error( 'ofss_external_plugin', __( 'This plugin is not available from WordPress.org and has to be installed by hand.', 'open-frame-starter-sites' ), array( 'status' => 400 ) );
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/misc.php';
+		// WordPress's installer works with the dashboard's plugin and file
+		// functions, which are not loaded for a REST request.
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
 
 		if ( 'direct' !== get_filesystem_method() ) {
 			return new WP_Error( 'ofss_filesystem', __( 'This server asks for FTP details before it installs plugins. Install the plugin under Plugins > Add New, then come back.', 'open-frame-starter-sites' ), array( 'status' => 409 ) );
@@ -80,6 +79,8 @@ class PluginInstaller {
 	 * @return true|WP_Error
 	 */
 	private function install( $slug ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+
 		$api = plugins_api(
 			'plugin_information',
 			array(
@@ -120,10 +121,9 @@ class PluginInstaller {
 			);
 		}
 
-		$skin     = new WP_Ajax_Upgrader_Skin();
-		$upgrader = new Plugin_Upgrader( $skin );
+		$upgrader = $this->upgrader();
 
-		return $this->outcome( $upgrader->install( $api->download_link ), $skin );
+		return $this->outcome( $upgrader->install( $api->download_link ), $upgrader->skin );
 	}
 
 	/**
@@ -135,11 +135,22 @@ class PluginInstaller {
 	private function update( $file ) {
 		wp_update_plugins();
 
-		$skin     = new WP_Ajax_Upgrader_Skin();
-		$upgrader = new Plugin_Upgrader( $skin );
+		$upgrader = $this->upgrader();
 		$results  = $upgrader->bulk_upgrade( array( $file ) );
 
-		return $this->outcome( is_array( $results ) ? ( $results[ $file ] ?? false ) : $results, $skin );
+		return $this->outcome( is_array( $results ) ? ( $results[ $file ] ?? false ) : $results, $upgrader->skin );
+	}
+
+	/**
+	 * WordPress's plugin installer, with a skin that collects what happens
+	 * instead of printing it.
+	 *
+	 * @return Plugin_Upgrader
+	 */
+	private function upgrader() {
+		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+
+		return new Plugin_Upgrader( new WP_Ajax_Upgrader_Skin() );
 	}
 
 	/**
